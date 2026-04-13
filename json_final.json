@@ -1,0 +1,1823 @@
+{
+    "nodes": [
+        {
+            "id": "Li2S",
+            "label": "Precursor",
+            "properties": {
+                "녹는점 (°C)": 938.0,
+                "밀도 (g/cm³)": 1.66,
+                "분자량 (g/mol)": 45.95,
+                "밴드갭 (eV)": 3.6,
+                "구성 원소": "Li, S"
+            }
+        },
+        {
+            "id": "P2S5",
+            "label": "Precursor",
+            "properties": {
+                "분해온도 (°C)": 288.0,
+                "밀도 (g/cm³)": 2.03,
+                "분자량 (g/mol)": 222.27,
+                "밴드갭 (eV)": 2.9,
+                "구성 원소": "P, S"
+            }
+        },
+        {
+            "id": "LiCl",
+            "label": "Precursor",
+            "properties": {
+                "녹는점 (°C)": 605.0,
+                "밀도 (g/cm³)": 2.07,
+                "분자량 (g/mol)": 42.39,
+                "밴드갭 (eV)": 9.4,
+                "구성 원소": "Li, Cl"
+            }
+        },
+        {
+            "id": "LiBr",
+            "label": "Precursor",
+            "properties": {
+                "녹는점 (°C)": 552.0,
+                "밀도 (g/cm³)": 3.46,
+                "분자량 (g/mol)": 86.85,
+                "밴드갭 (eV)": 7.2,
+                "구성 원소": "Li, Br"
+            }
+        },
+        {
+            "id": "LiI",
+            "label": "Precursor",
+            "properties": {
+                "녹는점 (°C)": 469.0,
+                "밀도 (g/cm³)": 4.08,
+                "분자량 (g/mol)": 133.85,
+                "밴드갭 (eV)": 4.0,
+                "구성 원소": "Li, I"
+            }
+        },
+        {
+            "id": "GeS2",
+            "label": "Precursor",
+            "properties": {
+                "녹는점 (°C)": 850.0,
+                "밀도 (g/cm³)": 3.01,
+                "분자량 (g/mol)": 136.75,
+                "밴드갭 (eV)": 2.4,
+                "구성 원소": "Ge, S"
+            }
+        },
+        {
+            "id": "SnS2",
+            "label": "Precursor",
+            "properties": {
+                "녹는점 (°C)": 600.0,
+                "밀도 (g/cm³)": 4.5,
+                "분자량 (g/mol)": 182.84,
+                "밴드갭 (eV)": 2.2,
+                "구성 원소": "Sn, S"
+            }
+        },
+        {
+            "id": "SiS2",
+            "label": "Precursor",
+            "properties": {
+                "분해온도 (°C)": 1090.0,
+                "밀도 (g/cm³)": 2.02,
+                "분자량 (g/mol)": 92.21,
+                "밴드갭 (eV)": 2.2,
+                "구성 원소": "Si, S"
+            }
+        },
+        {
+            "id": "Al2S3",
+            "label": "Precursor",
+            "properties": {
+                "분해온도 (°C)": 1100.0,
+                "밀도 (g/cm³)": 2.02,
+                "분자량 (g/mol)": 150.16,
+                "밴드갭 (eV)": 3.5,
+                "구성 원소": "Al, S"
+            }
+        },
+        {
+            "id": "Ni",
+            "label": "Precursor",
+            "properties": {
+                "녹는점 (°C)": 1455.0,
+                "밀도 (g/cm³)": 8.9,
+                "분자량 (g/mol)": 58.69,
+                "밴드갭 (eV)": 0.0,
+                "구성 원소": "Ni"
+            }
+        },
+        {
+            "id": "P2O5",
+            "label": "Precursor",
+            "properties": {
+                "분해온도 (°C)": 591.0,
+                "밀도 (g/cm³)": 2.39,
+                "분자량 (g/mol)": 141.94,
+                "밴드갭 (eV)": 8.1,
+                "구성 원소": "P, O"
+            }
+        },
+        {
+            "id": "process_1",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (550 rpm, 5h)",
+                "step2": "annealing (550 °C, 10h)"
+            }
+        },
+        {
+            "id": "Li6PS5Cl",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li6PS5Cl",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_1",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 7.29,
+                "측정 온도 (K)": "300",
+                "활성화 에너지 (eV)": 0.09,
+                "미세구조": "crystalline (argyrodite), dense microstructure"
+            }
+        },
+        {
+            "id": "process_2",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (1500 rpm, 3h)",
+                "step2": "annealing ( [70 °C, 0.5h] -> [90 °C, 2h] -> [110 °C, 2h] -> [130 °C, 2h] )"
+            }
+        },
+        {
+            "id": "Li3PS4",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li3PS4",
+                "Space group number": 62
+            }
+        },
+        {
+            "id": "property_2",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 0.1,
+                "측정 온도 (K)": "300",
+                "활성화 에너지 (eV)": 0.35,
+                "미세구조": "crystalline, fine-grained"
+            }
+        },
+        {
+            "id": "process_3",
+            "label": "Process",
+            "properties": {
+                "step1": "LiI",
+                "step2": "Ball milling (500 rpm, 15h)",
+                "step3": "annealing (180 °C, 3h)"
+            }
+        },
+        {
+            "id": "Li3PS4–xLiI",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li3PS4–xLiI",
+                "Space group number": 62
+            }
+        },
+        {
+            "id": "property_3",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 1.0,
+                "측정 온도 (K)": "300",
+                "활성화 에너지 (eV)": 0.3,
+                "미세구조": "crystalline, halide-substituted, fin-grained"
+            }
+        },
+        {
+            "id": "process_4",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (510 rpm, 45h)",
+                "step2": "annealing (260 °C, 2h)"
+            }
+        },
+        {
+            "id": "Li7P3S11",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li7P3S11",
+                "Space group number": 2
+            }
+        },
+        {
+            "id": "property_4",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 1.39,
+                "측정 온도 (K)": "300",
+                "활성화 에너지 (eV)": 0.264,
+                "미세구조": "crystalline (LGPS-type)"
+            }
+        },
+        {
+            "id": "process_5",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (Ni₂P-doped), (510 rpm, 45h)",
+                "step2": "annealing (260 °C, 2h)"
+            }
+        },
+        {
+            "id": "Li7Ni0.2P3.1S11",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li7Ni0.2P3.1S11",
+                "Space group number": 2
+            }
+        },
+        {
+            "id": "property_5",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 2.22,
+                "측정 온도 (K)": "300",
+                "활성화 에너지 (eV)": 0.219,
+                "미세구조": "crystalline (LGPS-type)"
+            }
+        },
+        {
+            "id": "process_6",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling",
+                "step2": "annealing (550 °C)"
+            }
+        },
+        {
+            "id": "Li10GeP2S12",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li10GeP2S12",
+                "Space group number": 137
+            }
+        },
+        {
+            "id": "property_6",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 3.27,
+                "측정 온도 (K)": "300",
+                "활성화 에너지 (eV)": 0.264,
+                "미세구조": "glass-ceramic, nanocrystalline"
+            }
+        },
+        {
+            "id": "process_7",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (500 rpm, 40h)",
+                "step2": "annealing (300 °C, 2h)"
+            }
+        },
+        {
+            "id": "property_7",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 3.2,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.12,
+                "미세구조": "Glass-ceramic, partially crystalline"
+            }
+        },
+        {
+            "id": "process_8",
+            "label": "Process",
+            "properties": {
+                "step1": "Solid-state reaction",
+                "step2": "annealing (550 °C)"
+            }
+        },
+        {
+            "id": "property_8",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 12.0,
+                "측정 온도 (K)": "300",
+                "활성화 에너지 (eV)": 0.25,
+                "미세구조": "crystalline (LGPS-type), dense microstructure"
+            }
+        },
+        {
+            "id": "process_9",
+            "label": "Process",
+            "properties": {
+                "step1": "LiI",
+                "step2": "Ball milling",
+                "step3": "annealing (200 °C)"
+            }
+        },
+        {
+            "id": "Li7P2S8I",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li7P2S8I",
+                "Space group number": 62
+            }
+        },
+        {
+            "id": "property_9",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 0.63,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.28,
+                "미세구조": "crystalline (thio-LISICON-type)"
+            }
+        },
+        {
+            "id": "process_10",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (30 min)",
+                "step2": "annealing (300 °C, 12h)"
+            }
+        },
+        {
+            "id": "Li5.3PS4.3ClBr0.7",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li5.3PS4.3ClBr0.7",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_10",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 24.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.155,
+                "미세구조": "crystalline (argyrodite), anion-disordered, local Cc symmetry"
+            }
+        },
+        {
+            "id": "process_11",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (500 rpm, 15h)",
+                "step2": "annealing (400 °C, 10h)"
+            }
+        },
+        {
+            "id": "Li5.5PS4.5Br1.5",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li5.5PS4.5Br1.5",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_11",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 4.35,
+                "측정 온도 (K)": "300",
+                "활성화 에너지 (eV)": 0.255,
+                "미세구조": "crystalline (argyrodite), fine-grained, particle size 1-4 µm"
+            }
+        },
+        {
+            "id": "process_12",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (500 rpm, 10h)",
+                "step2": "annealing (550 °C, 12h)"
+            }
+        },
+        {
+            "id": "Li6PS5Br",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li6PS5Br",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_12",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 1.15,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.29,
+                "미세구조": "crystalline (argyrodite)"
+            }
+        },
+        {
+            "id": "process_13",
+            "label": "Process",
+            "properties": {
+                "step1": "Solid-state reaction",
+                "step2": "annealing (550 °C, 10h)"
+            }
+        },
+        {
+            "id": "Li6PS5I",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li6PS5I",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_13",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 0.003,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.38,
+                "미세구조": "crystalline (argyrodite)"
+            }
+        },
+        {
+            "id": "process_14",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling",
+                "step2": "annealing (500 °C, 12h)"
+            }
+        },
+        {
+            "id": "Li11Si2PS12",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li11Si2PS12",
+                "Space group number": 142
+            }
+        },
+        {
+            "id": "property_14",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 12.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.19,
+                "미세구조": "crystalline (LGPS-type)"
+            }
+        },
+        {
+            "id": "process_15",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling",
+                "step2": "annealing (550 °C, 10h)"
+            }
+        },
+        {
+            "id": "Li10SnP2S12",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li10SnP2S12",
+                "Space group number": 137
+            }
+        },
+        {
+            "id": "property_15",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 4.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.27,
+                "미세구조": "crystalline (LGPS-type)"
+            }
+        },
+        {
+            "id": "process_16",
+            "label": "Process",
+            "properties": {
+                "step1": "Wet chemical synthesis",
+                "step2": "annealing (300 °C, 4h)"
+            }
+        },
+        {
+            "id": "β-Li3PS4",
+            "label": "Composition",
+            "properties": {
+                "화학식": "β-Li3PS4",
+                "Space group number": 62
+            }
+        },
+        {
+            "id": "property_16",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 0.5,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.27,
+                "미세구조": "polycrystalline"
+            }
+        },
+        {
+            "id": "process_17",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling",
+                "step2": "annealing (550 °C, 10h)"
+            }
+        },
+        {
+            "id": "Li6PS5Br0.5Cl0.5",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li6PS5Br0.5Cl0.5",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_17",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 6.3,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.23,
+                "미세구조": "crystalline (argyrodite)"
+            }
+        },
+        {
+            "id": "process_18",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (15h)",
+                "step2": "annealing (300 °C, 6h)"
+            }
+        },
+        {
+            "id": "property_18",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 2.5,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.26,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_19",
+            "label": "Process",
+            "properties": {
+                "step1": "Mechanochemical synthesis",
+                "step2": "annealing (500 °C, 10h)"
+            }
+        },
+        {
+            "id": "Li9.54Si1.74P1.44S11.7Cl0.3",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li9.54Si1.74P1.44S11.7Cl0.3",
+                "Space group number": 137
+            }
+        },
+        {
+            "id": "property_19",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 25.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.18,
+                "미세구조": "crystalline (LGPS-type)"
+            }
+        },
+        {
+            "id": "process_20",
+            "label": "Process",
+            "properties": {
+                "step1": "solid-state (550 ℃, 8h)"
+            }
+        },
+        {
+            "id": "property_20",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 12.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.25,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_21",
+            "label": "Process",
+            "properties": {
+                "step1": "ball milling (510 rpm, 20h)",
+                "step2": "annealing (270 ℃, 2h)"
+            }
+        },
+        {
+            "id": "property_21",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 3.2,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.17,
+                "미세구조": "glass-ceramic"
+            }
+        },
+        {
+            "id": "process_22",
+            "label": "Process",
+            "properties": {
+                "step1": "ball milling (500 rpm, 10h)",
+                "step2": "annealing (550 ℃, 5h)"
+            }
+        },
+        {
+            "id": "property_22",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 1.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.3,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_23",
+            "label": "Process",
+            "properties": {
+                "step1": "solid-state (550 ℃, 8h)"
+            }
+        },
+        {
+            "id": "property_23",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 2.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.28,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_24",
+            "label": "Process",
+            "properties": {
+                "step1": "solid-state (300 ℃, 12h)"
+            }
+        },
+        {
+            "id": "property_24",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 0.16,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.36,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_25",
+            "label": "Process",
+            "properties": {
+                "step1": "solid-state (500 ℃, 12h)"
+            }
+        },
+        {
+            "id": "Li4SnS4",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li4SnS4",
+                "Space group number": 62
+            }
+        },
+        {
+            "id": "property_25",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 0.11,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.38,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_26",
+            "label": "Process",
+            "properties": {
+                "step1": "solid-state (550 ℃, 5h)"
+            }
+        },
+        {
+            "id": "property_26",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 0.1,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.35,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_27",
+            "label": "Process",
+            "properties": {
+                "step1": "solid-state (550 ℃, 10h)"
+            }
+        },
+        {
+            "id": "property_27",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 4.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.3,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_28",
+            "label": "Process",
+            "properties": {
+                "step1": "ball milling (500 rpm, 10h)",
+                "step2": "annealing (550 ℃, 5h)"
+            }
+        },
+        {
+            "id": "Li6PS5Cl0.5Br0.5",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li6PS5Cl0.5Br0.5",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_28",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 3.5,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.26,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_29",
+            "label": "Process",
+            "properties": {
+                "step1": "solid-state (550 ℃, 6h)"
+            }
+        },
+        {
+            "id": "Li6PS5Br0.5I0.5",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li6PS5Br0.5I0.5",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_29",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 2.8,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.27,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_30",
+            "label": "Process",
+            "properties": {
+                "step1": "solid-state (550 ℃, 8h)"
+            }
+        },
+        {
+            "id": "Li6.6P0.4Ge0.6S5I",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li6.6P0.4Ge0.6S5I",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_30",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 5.5,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.23,
+                "미세구조": "crystalline"
+            }
+        },
+        {
+            "id": "process_31",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (500 rpm, 40h)",
+                "step2": "annealing (550 °C, 8h)"
+            }
+        },
+        {
+            "id": "property_31",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 25.0,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.24,
+                "미세구조": "crystalline (High-cond. LGPS type)"
+            }
+        },
+        {
+            "id": "process_32",
+            "label": "Process",
+            "properties": {
+                "step1": "Solution-based (THF/Ethanol)",
+                "step2": "annealing (550 °C, 5h)"
+            }
+        },
+        {
+            "id": "Li6+xP1-xGexS5I",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li6+xP1-xGexS5I",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_32",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 5.4,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.3,
+                "미세구조": "crystalline (Argyrodite)"
+            }
+        },
+        {
+            "id": "process_33",
+            "label": "Process",
+            "properties": {
+                "step1": "Ball milling (600 rpm, 20h)"
+            }
+        },
+        {
+            "id": "property_33",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 3.96,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.29,
+                "미세구조": "crystalline (Halide-mixed Argyrodite)"
+            }
+        },
+        {
+            "id": "process_34",
+            "label": "Process",
+            "properties": {
+                "step1": "Solid-state reaction (vac. sealed, 550 °C, 48h)"
+            }
+        },
+        {
+            "id": "Li10GeP2S11.7O0.3",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li10GeP2S11.7O0.3",
+                "Space group number": 137
+            }
+        },
+        {
+            "id": "property_34",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 1.03,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.21,
+                "미세구조": "crystalline (Oxygen-doped LGPS)"
+            }
+        },
+        {
+            "id": "process_35",
+            "label": "Process",
+            "properties": {
+                "step1": "Liquid-phase (Ethanol-based)",
+                "step2": "annealing (500 °C, 2h)"
+            }
+        },
+        {
+            "id": "Li5.5PS4.5Cl1.25Br0.25",
+            "label": "Composition",
+            "properties": {
+                "화학식": "Li5.5PS4.5Cl1.25Br0.25",
+                "Space group number": 216
+            }
+        },
+        {
+            "id": "property_35",
+            "label": "Property",
+            "properties": {
+                "이온전도도 (mS/cm)": 10.2,
+                "측정 온도 (K)": "298",
+                "활성화 에너지 (eV)": 0.21,
+                "미세구조": "nanocrystalline (Multi-halide)"
+            }
+        }
+    ],
+    "edges": [
+        {
+            "source": "Li2S",
+            "target": "process_1",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_1",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_1",
+            "relation": "used_in"
+        },
+        {
+            "source": "Al2S3",
+            "target": "process_1",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_1",
+            "target": "Li6PS5Cl",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5Cl",
+            "target": "property_1",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_2",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_2",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_2",
+            "target": "Li3PS4",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li3PS4",
+            "target": "property_2",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_3",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_3",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_3",
+            "target": "Li3PS4–xLiI",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li3PS4–xLiI",
+            "target": "property_3",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_4",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_4",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_4",
+            "target": "Li7P3S11",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li7P3S11",
+            "target": "property_4",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_5",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_5",
+            "relation": "used_in"
+        },
+        {
+            "source": "Ni",
+            "target": "process_5",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_5",
+            "target": "Li7Ni0.2P3.1S11",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li7Ni0.2P3.1S11",
+            "target": "property_5",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_6",
+            "relation": "used_in"
+        },
+        {
+            "source": "GeS2",
+            "target": "process_6",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_6",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_6",
+            "target": "Li10GeP2S12",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li10GeP2S12",
+            "target": "property_6",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_7",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_7",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_7",
+            "target": "Li7P3S11",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li7P3S11",
+            "target": "property_7",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_8",
+            "relation": "used_in"
+        },
+        {
+            "source": "GeS2",
+            "target": "process_8",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_8",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_8",
+            "target": "Li10GeP2S12",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li10GeP2S12",
+            "target": "property_8",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_9",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_9",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_9",
+            "target": "Li7P2S8I",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li7P2S8I",
+            "target": "property_9",
+            "relation": "has_property"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_10",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_10",
+            "relation": "used_in"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_10",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_10",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_10",
+            "target": "Li5.3PS4.3ClBr0.7",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li5.3PS4.3ClBr0.7",
+            "target": "property_10",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_11",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_11",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_11",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_11",
+            "target": "Li5.5PS4.5Br1.5",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li5.5PS4.5Br1.5",
+            "target": "property_11",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_12",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_12",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_12",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_12",
+            "target": "Li6PS5Br",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5Br",
+            "target": "property_12",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_13",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_13",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiI",
+            "target": "process_13",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_13",
+            "target": "Li6PS5I",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5I",
+            "target": "property_13",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_14",
+            "relation": "used_in"
+        },
+        {
+            "source": "SiS2",
+            "target": "process_14",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_14",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_14",
+            "target": "Li11Si2PS12",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li11Si2PS12",
+            "target": "property_14",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_15",
+            "relation": "used_in"
+        },
+        {
+            "source": "SnS2",
+            "target": "process_15",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_15",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_15",
+            "target": "Li10SnP2S12",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li10SnP2S12",
+            "target": "property_15",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_16",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_16",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_16",
+            "target": "β-Li3PS4",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "β-Li3PS4",
+            "target": "property_16",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_17",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_17",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_17",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_17",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_17",
+            "target": "Li6PS5Br0.5Cl0.5",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5Br0.5Cl0.5",
+            "target": "property_17",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_18",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_18",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiI",
+            "target": "process_18",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_18",
+            "target": "Li7P2S8I",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li7P2S8I",
+            "target": "property_18",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_19",
+            "relation": "used_in"
+        },
+        {
+            "source": "SiS2",
+            "target": "process_19",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_19",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_19",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_19",
+            "target": "Li9.54Si1.74P1.44S11.7Cl0.3",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li9.54Si1.74P1.44S11.7Cl0.3",
+            "target": "property_19",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_20",
+            "relation": "used_in"
+        },
+        {
+            "source": "GeS2",
+            "target": "process_20",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_20",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_20",
+            "target": "Li10GeP2S12",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li10GeP2S12",
+            "target": "property_20",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_21",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_21",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_21",
+            "target": "Li7P3S11",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li7P3S11",
+            "target": "property_21",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_22",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_22",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_22",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_22",
+            "target": "Li6PS5Cl",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5Cl",
+            "target": "property_22",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_23",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_23",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_23",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_23",
+            "target": "Li6PS5Br",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5Br",
+            "target": "property_23",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_24",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_24",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_24",
+            "target": "Li3PS4",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li3PS4",
+            "target": "property_24",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_25",
+            "relation": "used_in"
+        },
+        {
+            "source": "SnS2",
+            "target": "process_25",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_25",
+            "target": "Li4SnS4",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li4SnS4",
+            "target": "property_25",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_26",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_26",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiI",
+            "target": "process_26",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_26",
+            "target": "Li6PS5I",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5I",
+            "target": "property_26",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_27",
+            "relation": "used_in"
+        },
+        {
+            "source": "SnS2",
+            "target": "process_27",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_27",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_27",
+            "target": "Li10SnP2S12",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li10SnP2S12",
+            "target": "property_27",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_28",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_28",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_28",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_28",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_28",
+            "target": "Li6PS5Cl0.5Br0.5",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5Cl0.5Br0.5",
+            "target": "property_28",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_29",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_29",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_29",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiI",
+            "target": "process_29",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_29",
+            "target": "Li6PS5Br0.5I0.5",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5Br0.5I0.5",
+            "target": "property_29",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_30",
+            "relation": "used_in"
+        },
+        {
+            "source": "GeS2",
+            "target": "process_30",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_30",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiI",
+            "target": "process_30",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_30",
+            "target": "Li6.6P0.4Ge0.6S5I",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6.6P0.4Ge0.6S5I",
+            "target": "property_30",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_31",
+            "relation": "used_in"
+        },
+        {
+            "source": "SiS2",
+            "target": "process_31",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_31",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_31",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_31",
+            "target": "Li9.54Si1.74P1.44S11.7Cl0.3",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li9.54Si1.74P1.44S11.7Cl0.3",
+            "target": "property_31",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_32",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_32",
+            "relation": "used_in"
+        },
+        {
+            "source": "GeS2",
+            "target": "process_32",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiI",
+            "target": "process_32",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_32",
+            "target": "Li6+xP1-xGexS5I",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6+xP1-xGexS5I",
+            "target": "property_32",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_33",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_33",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_33",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_33",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_33",
+            "target": "Li6PS5Cl0.5Br0.5",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li6PS5Cl0.5Br0.5",
+            "target": "property_33",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_34",
+            "relation": "used_in"
+        },
+        {
+            "source": "GeS2",
+            "target": "process_34",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_34",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2O5",
+            "target": "process_34",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_34",
+            "target": "Li10GeP2S11.7O0.3",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li10GeP2S11.7O0.3",
+            "target": "property_34",
+            "relation": "has_property"
+        },
+        {
+            "source": "Li2S",
+            "target": "process_35",
+            "relation": "used_in"
+        },
+        {
+            "source": "P2S5",
+            "target": "process_35",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiCl",
+            "target": "process_35",
+            "relation": "used_in"
+        },
+        {
+            "source": "LiBr",
+            "target": "process_35",
+            "relation": "used_in"
+        },
+        {
+            "source": "process_35",
+            "target": "Li5.5PS4.5Cl1.25Br0.25",
+            "relation": "synthesizes"
+        },
+        {
+            "source": "Li5.5PS4.5Cl1.25Br0.25",
+            "target": "property_35",
+            "relation": "has_property"
+        }
+    ]
+}

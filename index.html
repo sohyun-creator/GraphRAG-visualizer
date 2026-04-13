@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Knowledge Graph System - OpenAI</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.26.0/cytoscape.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Pretendard:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #020204;
+            --glass: rgba(255, 255, 255, 0.03);
+            --p-blue: #A5D8FF; --p-green: #B2F2BB; --p-pink: #FFD1D1; --p-orange: #FFE8CC;
+            --neon: #00f2ff;
+        }
+        body { background: var(--bg); color: #e2e8f0; font-family: 'Pretendard', sans-serif; height: 100vh; margin: 0; display: flex; flex-direction: column; overflow: hidden; }
+        #cy { width: 100%; height: 100%; background: #020204; }
+        .glass { background: var(--glass); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.08); }
+        
+        .container-left { width: 66.6%; position: relative; border-right: 1px solid rgba(255,255,255,0.05); }
+        .container-right { width: 33.4%; display: flex; flex-direction: column; background: rgba(7, 7, 12, 0.98); }
+
+        .bubble { padding: 14px 18px; border-radius: 20px; font-size: 13.5px; line-height: 1.6; max-width: 88%; margin-bottom: 12px; transition: all 0.4s ease; scroll-margin: 120px; position: relative; }
+        .ai { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); align-self: flex-start; border-top-left-radius: 4px; }
+        .user { background: rgba(165, 216, 255, 0.04); border: 1px solid rgba(165, 216, 255, 0.1); align-self: flex-end; border-top-right-radius: 4px; }
+
+        .chat-active {
+            border-color: var(--neon) !important;
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.25);
+            background: rgba(0, 242, 255, 0.1) !important;
+            transform: scale(1.02);
+        }
+
+        .faded { opacity: 0.1 !important; filter: grayscale(95%); transition: all 0.6s ease; }
+        .highlighted {
+            opacity: 1 !important; filter: grayscale(0%) !important;
+            border-width: 3px !important; border-color: #ffffff !important;
+            shadow-blur: 50px !important; shadow-color: #ffffff !important; shadow-opacity: 1 !important;
+            z-index: 9999 !important; transition: all 0.4s ease;
+        }
+        .edge-highlighted { opacity: 0.8 !important; line-color: var(--neon) !important; width: 2px !important; z-index: 9998 !important; }
+
+        #details-popup { 
+            display: none; position: absolute; top: 20px; left: 20px; width: 300px; 
+            z-index: 1000; padding: 25px; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        
+        .history-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 12px; margin-bottom: 10px; cursor: pointer; transition: 0.3s; }
+        .history-card:hover { border-color: var(--neon); background: rgba(0, 242, 255, 0.05); transform: translateX(8px); }
+
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="h-14 flex justify-between items-center px-8 glass border-b border-white/5 z-50">
+        <div class="flex items-center gap-3">
+            <span class="text-xl text-cyan-500">◈</span>
+            <h1 style="font-family: 'Orbitron';" class="text-[12px] font-bold tracking-[0.4em] text-cyan-500 uppercase">Cosmic Material KG</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <input type="password" id="api-key" placeholder="OpenAI API Key" class="bg-white/5 border border-white/10 rounded-full px-4 py-1 text-[10px] w-56 text-cyan-200 outline-none focus:border-cyan-500 transition-all">
+        </div>
+    </div>
+
+    <div class="flex flex-1 overflow-hidden">
+        <div class="container-left">
+            <div id="cy"></div>
+            
+            <div id="details-popup" class="glass">
+                <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-2">
+                    <h4 id="pop-title" class="font-bold text-cyan-400 text-xs tracking-wider uppercase"></h4>
+                    <button onclick="document.getElementById('details-popup').style.display='none'" class="text-gray-500 hover:text-white transition-colors text-lg">&times;</button>
+                </div>
+                <div id="pop-content" class="text-[11px] text-gray-300 space-y-2 max-h-[300px] overflow-y-auto pr-2"></div>
+            </div>
+
+            <div class="absolute bottom-6 left-6 p-5 glass rounded-3xl text-[9px] font-bold tracking-widest text-gray-400 space-y-2 uppercase">
+                <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full" style="background: var(--p-blue)"></span> Composition</div>
+                <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full" style="background: var(--p-green)"></span> Process</div>
+                <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full" style="background: var(--p-pink)"></span> Property</div>
+                <div class="flex items-center gap-3"><span class="w-3 h-3 rounded-full" style="background: var(--p-orange)"></span> Precursor</div>
+                <button onclick="resetFocus()" class="mt-4 w-full py-2 bg-white/5 hover:bg-cyan-900/30 border border-white/10 rounded-xl text-[8px] text-cyan-400 transition-all uppercase">Reset View</button>
+            </div>
+
+            <div class="absolute bottom-6 right-6 w-72 h-44 glass rounded-3xl p-5 overflow-y-auto">
+                <h3 class="text-[9px] font-bold text-gray-600 uppercase mb-4 tracking-[0.2em]">Discovery History</h3>
+                <div id="history-list" class="space-y-1"></div>
+            </div>
+        </div>
+
+        <div class="container-right">
+            <div class="h-12 border-b border-white/5 flex items-center px-6">
+                <span class="text-[10px] font-bold tracking-widest text-gray-500 uppercase">Graph RAG Assistant</span>
+            </div>
+            <div id="chat-box" class="flex-1 overflow-y-auto p-6 flex flex-col scroll-smooth">
+                <div class="bubble ai">안녕하세요, 당신의 OpenAI 기반 Graph RAG Assistant입니다! 고체전해질의 소재 조합, 물성 정보, 새로운 구조 예측에 대해 질문해주세요.</div>
+            </div>
+            <div class="p-6 bg-black/40 border-t border-white/5">
+                <div class="relative">
+                    <textarea id="user-input" class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-sm text-gray-200 outline-none focus:border-cyan-500 resize-none h-28 transition-all" placeholder="Enter research query..."></textarea>
+                    <button onclick="askRAG()" id="send-btn" class="absolute bottom-4 right-4 bg-cyan-600 hover:bg-cyan-500 text-white p-2.5 rounded-xl active:scale-90 transition-all shadow-lg shadow-cyan-900/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+                <p class="text-[9px] text-gray-600 mt-2 text-center">Ctrl + Enter to send</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 데이터 주입
+        const rawData = {"nodes": [{"id": "Li2S", "label": "Precursor", "properties": {"\ub179\ub294\uc810 (\u00b0C)": 938.0, "\ubc00\ub3c4 (g/cm\u00b3)": 1.66, "\ubd84\uc790\ub7c9 (g/mol)": 45.95, "\ubc34\ub4dc\uac2d (eV)": 3.6, "\uad6c\uc131 \uc6d0\uc18c": "Li, S"}}, {"id": "P2S5", "label": "Precursor", "properties": {"\ubd84\ud574\uc628\ub3c4 (\u00b0C)": 288.0, "\ubc00\ub3c4 (g/cm\u00b3)": 2.03, "\ubd84\uc790\ub7c9 (g/mol)": 222.27, "\ubc34\ub4dc\uac2d (eV)": 2.9, "\uad6c\uc131 \uc6d0\uc18c": "P, S"}}, {"id": "LiCl", "label": "Precursor", "properties": {"\ub179\ub294\uc810 (\u00b0C)": 605.0, "\ubc00\ub3c4 (g/cm\u00b3)": 2.07, "\ubd84\uc790\ub7c9 (g/mol)": 42.39, "\ubc34\ub4dc\uac2d (eV)": 9.4, "\uad6c\uc131 \uc6d0\uc18c": "Li, Cl"}}, {"id": "LiBr", "label": "Precursor", "properties": {"\ub179\ub294\uc810 (\u00b0C)": 552.0, "\ubc00\ub3c4 (g/cm\u00b3)": 3.46, "\ubd84\uc790\ub7c9 (g/mol)": 86.85, "\ubc34\ub4dc\uac2d (eV)": 7.2, "\uad6c\uc131 \uc6d0\uc18c": "Li, Br"}}, {"id": "LiI", "label": "Precursor", "properties": {"\ub179\ub294\uc810 (\u00b0C)": 469.0, "\ubc00\ub3c4 (g/cm\u00b3)": 4.08, "\ubd84\uc790\ub7c9 (g/mol)": 133.85, "\ubc34\ub4dc\uac2d (eV)": 4.0, "\uad6c\uc131 \uc6d0\uc18c": "Li, I"}}, {"id": "GeS2", "label": "Precursor", "properties": {"\ub179\ub294\uc810 (\u00b0C)": 850.0, "\ubc00\ub3c4 (g/cm\u00b3)": 3.01, "\ubd84\uc790\ub7c9 (g/mol)": 136.75, "\ubc34\ub4dc\uac2d (eV)": 2.4, "\uad6c\uc131 \uc6d0\uc18c": "Ge, S"}}, {"id": "SnS2", "label": "Precursor", "properties": {"\ub179\ub294\uc810 (\u00b0C)": 600.0, "\ubc00\ub3c4 (g/cm\u00b3)": 4.5, "\ubd84\uc790\ub7c9 (g/mol)": 182.84, "\ubc34\ub4dc\uac2d (eV)": 2.2, "\uad6c\uc131 \uc6d0\uc18c": "Sn, S"}}, {"id": "SiS2", "label": "Precursor", "properties": {"\ubd84\ud574\uc628\ub3c4 (\u00b0C)": 1090.0, "\ubc00\ub3c4 (g/cm\u00b3)": 2.02, "\ubd84\uc790\ub7c9 (g/mol)": 92.21, "\ubc34\ub4dc\uac2d (eV)": 2.2, "\uad6c\uc131 \uc6d0\uc18c": "Si, S"}}, {"id": "Al2S3", "label": "Precursor", "properties": {"\ubd84\ud574\uc628\ub3c4 (\u00b0C)": 1100.0, "\ubc00\ub3c4 (g/cm\u00b3)": 2.02, "\ubd84\uc790\ub7c9 (g/mol)": 150.16, "\ubc34\ub4dc\uac2d (eV)": 3.5, "\uad6c\uc131 \uc6d0\uc18c": "Al, S"}}, {"id": "Ni", "label": "Precursor", "properties": {"\ub179\ub294\uc810 (\u00b0C)": 1455.0, "\ubc00\ub3c4 (g/cm\u00b3)": 8.9, "\ubd84\uc790\ub7c9 (g/mol)": 58.69, "\ubc34\ub4dc\uac2d (eV)": 0.0, "\uad6c\uc131 \uc6d0\uc18c": "Ni"}}, {"id": "P2O5", "label": "Precursor", "properties": {"\ubd84\ud574\uc628\ub3c4 (\u00b0C)": 591.0, "\ubc00\ub3c4 (g/cm\u00b3)": 2.39, "\ubd84\uc790\ub7c9 (g/mol)": 141.94, "\ubc34\ub4dc\uac2d (eV)": 8.1, "\uad6c\uc131 \uc6d0\uc18c": "P, O"}}, {"id": "process_1", "label": "Process", "properties": {"step1": "Ball milling (550 rpm, 5h)", "step2": "annealing (550 \u00b0C, 10h)"}}, {"id": "Li6PS5Cl", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li6PS5Cl", "Space group number": 216}}, {"id": "property_1", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 7.29, "\uce21\uc815 \uc628\ub3c4 (K)": "300", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.09, "\ubbf8\uc138\uad6c\uc870": "crystalline (argyrodite), dense microstructure"}}, {"id": "process_2", "label": "Process", "properties": {"step1": "Ball milling (1500 rpm, 3h)", "step2": "annealing ( [70 \u00b0C, 0.5h] -> [90 \u00b0C, 2h] -> [110 \u00b0C, 2h] -> [130 \u00b0C, 2h] )"}}, {"id": "Li3PS4", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li3PS4", "Space group number": 62}}, {"id": "property_2", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 0.1, "\uce21\uc815 \uc628\ub3c4 (K)": "300", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.35, "\ubbf8\uc138\uad6c\uc870": "crystalline, fine-grained"}}, {"id": "process_3", "label": "Process", "properties": {"step1": "LiI", "step2": "Ball milling (500 rpm, 15h)", "step3": "annealing (180 \u00b0C, 3h)"}}, {"id": "Li3PS4\u2013xLiI", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li3PS4\u2013xLiI", "Space group number": 62}}, {"id": "property_3", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 1.0, "\uce21\uc815 \uc628\ub3c4 (K)": "300", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.3, "\ubbf8\uc138\uad6c\uc870": "crystalline, halide-substituted, fin-grained"}}, {"id": "process_4", "label": "Process", "properties": {"step1": "Ball milling (510 rpm, 45h)", "step2": "annealing (260 \u00b0C, 2h)"}}, {"id": "Li7P3S11", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li7P3S11", "Space group number": 2}}, {"id": "property_4", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 1.39, "\uce21\uc815 \uc628\ub3c4 (K)": "300", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.264, "\ubbf8\uc138\uad6c\uc870": "crystalline (LGPS-type)"}}, {"id": "process_5", "label": "Process", "properties": {"step1": "Ball milling (Ni\u2082P-doped), (510 rpm, 45h)", "step2": "annealing (260 \u00b0C, 2h)"}}, {"id": "Li7Ni0.2P3.1S11", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li7Ni0.2P3.1S11", "Space group number": 2}}, {"id": "property_5", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 2.22, "\uce21\uc815 \uc628\ub3c4 (K)": "300", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.219, "\ubbf8\uc138\uad6c\uc870": "crystalline (LGPS-type)"}}, {"id": "process_6", "label": "Process", "properties": {"step1": "Ball milling", "step2": "annealing (550 \u00b0C)"}}, {"id": "Li10GeP2S12", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li10GeP2S12", "Space group number": 137}}, {"id": "property_6", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 3.27, "\uce21\uc815 \uc628\ub3c4 (K)": "300", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.264, "\ubbf8\uc138\uad6c\uc870": "glass-ceramic, nanocrystalline"}}, {"id": "process_7", "label": "Process", "properties": {"step1": "Ball milling (500 rpm, 40h)", "step2": "annealing (300 \u00b0C, 2h)"}}, {"id": "property_7", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 3.2, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.12, "\ubbf8\uc138\uad6c\uc870": "Glass-ceramic, partially crystalline"}}, {"id": "process_8", "label": "Process", "properties": {"step1": "Solid-state reaction", "step2": "annealing (550 \u00b0C)"}}, {"id": "property_8", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 12.0, "\uce21\uc815 \uc628\ub3c4 (K)": "300", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.25, "\ubbf8\uc138\uad6c\uc870": "crystalline (LGPS-type), dense microstructure"}}, {"id": "process_9", "label": "Process", "properties": {"step1": "LiI", "step2": "Ball milling", "step3": "annealing (200 \u00b0C)"}}, {"id": "Li7P2S8I", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li7P2S8I", "Space group number": 62}}, {"id": "property_9", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 0.63, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.28, "\ubbf8\uc138\uad6c\uc870": "crystalline (thio-LISICON-type)"}}, {"id": "process_10", "label": "Process", "properties": {"step1": "Ball milling (30 min)", "step2": "annealing (300 \u00b0C, 12h)"}}, {"id": "Li5.3PS4.3ClBr0.7", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li5.3PS4.3ClBr0.7", "Space group number": 216}}, {"id": "property_10", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 24.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.155, "\ubbf8\uc138\uad6c\uc870": "crystalline (argyrodite), anion-disordered, local Cc symmetry"}}, {"id": "process_11", "label": "Process", "properties": {"step1": "Ball milling (500 rpm, 15h)", "step2": "annealing (400 \u00b0C, 10h)"}}, {"id": "Li5.5PS4.5Br1.5", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li5.5PS4.5Br1.5", "Space group number": 216}}, {"id": "property_11", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 4.35, "\uce21\uc815 \uc628\ub3c4 (K)": "300", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.255, "\ubbf8\uc138\uad6c\uc870": "crystalline (argyrodite), fine-grained, particle size 1-4 \u00b5m"}}, {"id": "process_12", "label": "Process", "properties": {"step1": "Ball milling (500 rpm, 10h)", "step2": "annealing (550 \u00b0C, 12h)"}}, {"id": "Li6PS5Br", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li6PS5Br", "Space group number": 216}}, {"id": "property_12", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 1.15, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.29, "\ubbf8\uc138\uad6c\uc870": "crystalline (argyrodite)"}}, {"id": "process_13", "label": "Process", "properties": {"step1": "Solid-state reaction", "step2": "annealing (550 \u00b0C, 10h)"}}, {"id": "Li6PS5I", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li6PS5I", "Space group number": 216}}, {"id": "property_13", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 0.003, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.38, "\ubbf8\uc138\uad6c\uc870": "crystalline (argyrodite)"}}, {"id": "process_14", "label": "Process", "properties": {"step1": "Ball milling", "step2": "annealing (500 \u00b0C, 12h)"}}, {"id": "Li11Si2PS12", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li11Si2PS12", "Space group number": 142}}, {"id": "property_14", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 12.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.19, "\ubbf8\uc138\uad6c\uc870": "crystalline (LGPS-type)"}}, {"id": "process_15", "label": "Process", "properties": {"step1": "Ball milling", "step2": "annealing (550 \u00b0C, 10h)"}}, {"id": "Li10SnP2S12", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li10SnP2S12", "Space group number": 137}}, {"id": "property_15", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 4.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.27, "\ubbf8\uc138\uad6c\uc870": "crystalline (LGPS-type)"}}, {"id": "process_16", "label": "Process", "properties": {"step1": "Wet chemical synthesis", "step2": "annealing (300 \u00b0C, 4h)"}}, {"id": "\u03b2-Li3PS4", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "\u03b2-Li3PS4", "Space group number": 62}}, {"id": "property_16", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 0.5, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.27, "\ubbf8\uc138\uad6c\uc870": "polycrystalline"}}, {"id": "process_17", "label": "Process", "properties": {"step1": "Ball milling", "step2": "annealing (550 \u00b0C, 10h)"}}, {"id": "Li6PS5Br0.5Cl0.5", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li6PS5Br0.5Cl0.5", "Space group number": 216}}, {"id": "property_17", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 6.3, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.23, "\ubbf8\uc138\uad6c\uc870": "crystalline (argyrodite)"}}, {"id": "process_18", "label": "Process", "properties": {"step1": "Ball milling (15h)", "step2": "annealing (300 \u00b0C, 6h)"}}, {"id": "property_18", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 2.5, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.26, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_19", "label": "Process", "properties": {"step1": "Mechanochemical synthesis", "step2": "annealing (500 \u00b0C, 10h)"}}, {"id": "Li9.54Si1.74P1.44S11.7Cl0.3", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li9.54Si1.74P1.44S11.7Cl0.3", "Space group number": 137}}, {"id": "property_19", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 25.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.18, "\ubbf8\uc138\uad6c\uc870": "crystalline (LGPS-type)"}}, {"id": "process_20", "label": "Process", "properties": {"step1": "solid-state (550 \u2103, 8h)"}}, {"id": "property_20", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 12.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.25, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_21", "label": "Process", "properties": {"step1": "ball milling (510 rpm, 20h)", "step2": "annealing (270 \u2103, 2h)"}}, {"id": "property_21", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 3.2, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.17, "\ubbf8\uc138\uad6c\uc870": "glass-ceramic"}}, {"id": "process_22", "label": "Process", "properties": {"step1": "ball milling (500 rpm, 10h)", "step2": "annealing (550 \u2103, 5h)"}}, {"id": "property_22", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 1.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.3, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_23", "label": "Process", "properties": {"step1": "solid-state (550 \u2103, 8h)"}}, {"id": "property_23", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 2.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.28, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_24", "label": "Process", "properties": {"step1": "solid-state (300 \u2103, 12h)"}}, {"id": "property_24", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 0.16, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.36, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_25", "label": "Process", "properties": {"step1": "solid-state (500 \u2103, 12h)"}}, {"id": "Li4SnS4", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li4SnS4", "Space group number": 62}}, {"id": "property_25", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 0.11, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.38, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_26", "label": "Process", "properties": {"step1": "solid-state (550 \u2103, 5h)"}}, {"id": "property_26", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 0.1, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.35, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_27", "label": "Process", "properties": {"step1": "solid-state (550 \u2103, 10h)"}}, {"id": "property_27", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 4.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.3, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_28", "label": "Process", "properties": {"step1": "ball milling (500 rpm, 10h)", "step2": "annealing (550 \u2103, 5h)"}}, {"id": "Li6PS5Cl0.5Br0.5", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li6PS5Cl0.5Br0.5", "Space group number": 216}}, {"id": "property_28", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 3.5, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.26, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_29", "label": "Process", "properties": {"step1": "solid-state (550 \u2103, 6h)"}}, {"id": "Li6PS5Br0.5I0.5", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li6PS5Br0.5I0.5", "Space group number": 216}}, {"id": "property_29", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 2.8, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.27, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_30", "label": "Process", "properties": {"step1": "solid-state (550 \u2103, 8h)"}}, {"id": "Li6.6P0.4Ge0.6S5I", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li6.6P0.4Ge0.6S5I", "Space group number": 216}}, {"id": "property_30", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 5.5, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.23, "\ubbf8\uc138\uad6c\uc870": "crystalline"}}, {"id": "process_31", "label": "Process", "properties": {"step1": "Ball milling (500 rpm, 40h)", "step2": "annealing (550 \u00b0C, 8h)"}}, {"id": "property_31", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 25.0, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.24, "\ubbf8\uc138\uad6c\uc870": "crystalline (High-cond. LGPS type)"}}, {"id": "process_32", "label": "Process", "properties": {"step1": "Solution-based (THF/Ethanol)", "step2": "annealing (550 \u00b0C, 5h)"}}, {"id": "Li6+xP1-xGexS5I", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li6+xP1-xGexS5I", "Space group number": 216}}, {"id": "property_32", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 5.4, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.3, "\ubbf8\uc138\uad6c\uc870": "crystalline (Argyrodite)"}}, {"id": "process_33", "label": "Process", "properties": {"step1": "Ball milling (600 rpm, 20h)"}}, {"id": "property_33", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 3.96, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.29, "\ubbf8\uc138\uad6c\uc870": "crystalline (Halide-mixed Argyrodite)"}}, {"id": "process_34", "label": "Process", "properties": {"step1": "Solid-state reaction (vac. sealed, 550 \u00b0C, 48h)"}}, {"id": "Li10GeP2S11.7O0.3", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li10GeP2S11.7O0.3", "Space group number": 137}}, {"id": "property_34", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 1.03, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.21, "\ubbf8\uc138\uad6c\uc870": "crystalline (Oxygen-doped LGPS)"}}, {"id": "process_35", "label": "Process", "properties": {"step1": "Liquid-phase (Ethanol-based)", "step2": "annealing (500 \u00b0C, 2h)"}}, {"id": "Li5.5PS4.5Cl1.25Br0.25", "label": "Composition", "properties": {"\ud654\ud559\uc2dd": "Li5.5PS4.5Cl1.25Br0.25", "Space group number": 216}}, {"id": "property_35", "label": "Property", "properties": {"\uc774\uc628\uc804\ub3c4\ub3c4 (mS/cm)": 10.2, "\uce21\uc815 \uc628\ub3c4 (K)": "298", "\ud65c\uc131\ud654 \uc5d0\ub108\uc9c0 (eV)": 0.21, "\ubbf8\uc138\uad6c\uc870": "nanocrystalline (Multi-halide)"}}], "edges": [{"source": "Li2S", "target": "process_1", "relation": "used_in"}, {"source": "P2S5", "target": "process_1", "relation": "used_in"}, {"source": "LiCl", "target": "process_1", "relation": "used_in"}, {"source": "Al2S3", "target": "process_1", "relation": "used_in"}, {"source": "process_1", "target": "Li6PS5Cl", "relation": "synthesizes"}, {"source": "Li6PS5Cl", "target": "property_1", "relation": "has_property"}, {"source": "Li2S", "target": "process_2", "relation": "used_in"}, {"source": "P2S5", "target": "process_2", "relation": "used_in"}, {"source": "process_2", "target": "Li3PS4", "relation": "synthesizes"}, {"source": "Li3PS4", "target": "property_2", "relation": "has_property"}, {"source": "Li2S", "target": "process_3", "relation": "used_in"}, {"source": "P2S5", "target": "process_3", "relation": "used_in"}, {"source": "process_3", "target": "Li3PS4\u2013xLiI", "relation": "synthesizes"}, {"source": "Li3PS4\u2013xLiI", "target": "property_3", "relation": "has_property"}, {"source": "Li2S", "target": "process_4", "relation": "used_in"}, {"source": "P2S5", "target": "process_4", "relation": "used_in"}, {"source": "process_4", "target": "Li7P3S11", "relation": "synthesizes"}, {"source": "Li7P3S11", "target": "property_4", "relation": "has_property"}, {"source": "Li2S", "target": "process_5", "relation": "used_in"}, {"source": "P2S5", "target": "process_5", "relation": "used_in"}, {"source": "Ni", "target": "process_5", "relation": "used_in"}, {"source": "process_5", "target": "Li7Ni0.2P3.1S11", "relation": "synthesizes"}, {"source": "Li7Ni0.2P3.1S11", "target": "property_5", "relation": "has_property"}, {"source": "Li2S", "target": "process_6", "relation": "used_in"}, {"source": "GeS2", "target": "process_6", "relation": "used_in"}, {"source": "P2S5", "target": "process_6", "relation": "used_in"}, {"source": "process_6", "target": "Li10GeP2S12", "relation": "synthesizes"}, {"source": "Li10GeP2S12", "target": "property_6", "relation": "has_property"}, {"source": "Li2S", "target": "process_7", "relation": "used_in"}, {"source": "P2S5", "target": "process_7", "relation": "used_in"}, {"source": "process_7", "target": "Li7P3S11", "relation": "synthesizes"}, {"source": "Li7P3S11", "target": "property_7", "relation": "has_property"}, {"source": "Li2S", "target": "process_8", "relation": "used_in"}, {"source": "GeS2", "target": "process_8", "relation": "used_in"}, {"source": "P2S5", "target": "process_8", "relation": "used_in"}, {"source": "process_8", "target": "Li10GeP2S12", "relation": "synthesizes"}, {"source": "Li10GeP2S12", "target": "property_8", "relation": "has_property"}, {"source": "Li2S", "target": "process_9", "relation": "used_in"}, {"source": "P2S5", "target": "process_9", "relation": "used_in"}, {"source": "process_9", "target": "Li7P2S8I", "relation": "synthesizes"}, {"source": "Li7P2S8I", "target": "property_9", "relation": "has_property"}, {"source": "LiCl", "target": "process_10", "relation": "used_in"}, {"source": "LiBr", "target": "process_10", "relation": "used_in"}, {"source": "Li2S", "target": "process_10", "relation": "used_in"}, {"source": "P2S5", "target": "process_10", "relation": "used_in"}, {"source": "process_10", "target": "Li5.3PS4.3ClBr0.7", "relation": "synthesizes"}, {"source": "Li5.3PS4.3ClBr0.7", "target": "property_10", "relation": "has_property"}, {"source": "Li2S", "target": "process_11", "relation": "used_in"}, {"source": "P2S5", "target": "process_11", "relation": "used_in"}, {"source": "LiBr", "target": "process_11", "relation": "used_in"}, {"source": "process_11", "target": "Li5.5PS4.5Br1.5", "relation": "synthesizes"}, {"source": "Li5.5PS4.5Br1.5", "target": "property_11", "relation": "has_property"}, {"source": "Li2S", "target": "process_12", "relation": "used_in"}, {"source": "P2S5", "target": "process_12", "relation": "used_in"}, {"source": "LiBr", "target": "process_12", "relation": "used_in"}, {"source": "process_12", "target": "Li6PS5Br", "relation": "synthesizes"}, {"source": "Li6PS5Br", "target": "property_12", "relation": "has_property"}, {"source": "Li2S", "target": "process_13", "relation": "used_in"}, {"source": "P2S5", "target": "process_13", "relation": "used_in"}, {"source": "LiI", "target": "process_13", "relation": "used_in"}, {"source": "process_13", "target": "Li6PS5I", "relation": "synthesizes"}, {"source": "Li6PS5I", "target": "property_13", "relation": "has_property"}, {"source": "Li2S", "target": "process_14", "relation": "used_in"}, {"source": "SiS2", "target": "process_14", "relation": "used_in"}, {"source": "P2S5", "target": "process_14", "relation": "used_in"}, {"source": "process_14", "target": "Li11Si2PS12", "relation": "synthesizes"}, {"source": "Li11Si2PS12", "target": "property_14", "relation": "has_property"}, {"source": "Li2S", "target": "process_15", "relation": "used_in"}, {"source": "SnS2", "target": "process_15", "relation": "used_in"}, {"source": "P2S5", "target": "process_15", "relation": "used_in"}, {"source": "process_15", "target": "Li10SnP2S12", "relation": "synthesizes"}, {"source": "Li10SnP2S12", "target": "property_15", "relation": "has_property"}, {"source": "Li2S", "target": "process_16", "relation": "used_in"}, {"source": "P2S5", "target": "process_16", "relation": "used_in"}, {"source": "process_16", "target": "\u03b2-Li3PS4", "relation": "synthesizes"}, {"source": "\u03b2-Li3PS4", "target": "property_16", "relation": "has_property"}, {"source": "Li2S", "target": "process_17", "relation": "used_in"}, {"source": "P2S5", "target": "process_17", "relation": "used_in"}, {"source": "LiCl", "target": "process_17", "relation": "used_in"}, {"source": "LiBr", "target": "process_17", "relation": "used_in"}, {"source": "process_17", "target": "Li6PS5Br0.5Cl0.5", "relation": "synthesizes"}, {"source": "Li6PS5Br0.5Cl0.5", "target": "property_17", "relation": "has_property"}, {"source": "Li2S", "target": "process_18", "relation": "used_in"}, {"source": "P2S5", "target": "process_18", "relation": "used_in"}, {"source": "LiI", "target": "process_18", "relation": "used_in"}, {"source": "process_18", "target": "Li7P2S8I", "relation": "synthesizes"}, {"source": "Li7P2S8I", "target": "property_18", "relation": "has_property"}, {"source": "Li2S", "target": "process_19", "relation": "used_in"}, {"source": "SiS2", "target": "process_19", "relation": "used_in"}, {"source": "P2S5", "target": "process_19", "relation": "used_in"}, {"source": "LiCl", "target": "process_19", "relation": "used_in"}, {"source": "process_19", "target": "Li9.54Si1.74P1.44S11.7Cl0.3", "relation": "synthesizes"}, {"source": "Li9.54Si1.74P1.44S11.7Cl0.3", "target": "property_19", "relation": "has_property"}, {"source": "Li2S", "target": "process_20", "relation": "used_in"}, {"source": "GeS2", "target": "process_20", "relation": "used_in"}, {"source": "P2S5", "target": "process_20", "relation": "used_in"}, {"source": "process_20", "target": "Li10GeP2S12", "relation": "synthesizes"}, {"source": "Li10GeP2S12", "target": "property_20", "relation": "has_property"}, {"source": "Li2S", "target": "process_21", "relation": "used_in"}, {"source": "P2S5", "target": "process_21", "relation": "used_in"}, {"source": "process_21", "target": "Li7P3S11", "relation": "synthesizes"}, {"source": "Li7P3S11", "target": "property_21", "relation": "has_property"}, {"source": "Li2S", "target": "process_22", "relation": "used_in"}, {"source": "P2S5", "target": "process_22", "relation": "used_in"}, {"source": "LiCl", "target": "process_22", "relation": "used_in"}, {"source": "process_22", "target": "Li6PS5Cl", "relation": "synthesizes"}, {"source": "Li6PS5Cl", "target": "property_22", "relation": "has_property"}, {"source": "Li2S", "target": "process_23", "relation": "used_in"}, {"source": "P2S5", "target": "process_23", "relation": "used_in"}, {"source": "LiBr", "target": "process_23", "relation": "used_in"}, {"source": "process_23", "target": "Li6PS5Br", "relation": "synthesizes"}, {"source": "Li6PS5Br", "target": "property_23", "relation": "has_property"}, {"source": "Li2S", "target": "process_24", "relation": "used_in"}, {"source": "P2S5", "target": "process_24", "relation": "used_in"}, {"source": "process_24", "target": "Li3PS4", "relation": "synthesizes"}, {"source": "Li3PS4", "target": "property_24", "relation": "has_property"}, {"source": "Li2S", "target": "process_25", "relation": "used_in"}, {"source": "SnS2", "target": "process_25", "relation": "used_in"}, {"source": "process_25", "target": "Li4SnS4", "relation": "synthesizes"}, {"source": "Li4SnS4", "target": "property_25", "relation": "has_property"}, {"source": "Li2S", "target": "process_26", "relation": "used_in"}, {"source": "P2S5", "target": "process_26", "relation": "used_in"}, {"source": "LiI", "target": "process_26", "relation": "used_in"}, {"source": "process_26", "target": "Li6PS5I", "relation": "synthesizes"}, {"source": "Li6PS5I", "target": "property_26", "relation": "has_property"}, {"source": "Li2S", "target": "process_27", "relation": "used_in"}, {"source": "SnS2", "target": "process_27", "relation": "used_in"}, {"source": "P2S5", "target": "process_27", "relation": "used_in"}, {"source": "process_27", "target": "Li10SnP2S12", "relation": "synthesizes"}, {"source": "Li10SnP2S12", "target": "property_27", "relation": "has_property"}, {"source": "Li2S", "target": "process_28", "relation": "used_in"}, {"source": "P2S5", "target": "process_28", "relation": "used_in"}, {"source": "LiCl", "target": "process_28", "relation": "used_in"}, {"source": "LiBr", "target": "process_28", "relation": "used_in"}, {"source": "process_28", "target": "Li6PS5Cl0.5Br0.5", "relation": "synthesizes"}, {"source": "Li6PS5Cl0.5Br0.5", "target": "property_28", "relation": "has_property"}, {"source": "Li2S", "target": "process_29", "relation": "used_in"}, {"source": "P2S5", "target": "process_29", "relation": "used_in"}, {"source": "LiBr", "target": "process_29", "relation": "used_in"}, {"source": "LiI", "target": "process_29", "relation": "used_in"}, {"source": "process_29", "target": "Li6PS5Br0.5I0.5", "relation": "synthesizes"}, {"source": "Li6PS5Br0.5I0.5", "target": "property_29", "relation": "has_property"}, {"source": "Li2S", "target": "process_30", "relation": "used_in"}, {"source": "GeS2", "target": "process_30", "relation": "used_in"}, {"source": "P2S5", "target": "process_30", "relation": "used_in"}, {"source": "LiI", "target": "process_30", "relation": "used_in"}, {"source": "process_30", "target": "Li6.6P0.4Ge0.6S5I", "relation": "synthesizes"}, {"source": "Li6.6P0.4Ge0.6S5I", "target": "property_30", "relation": "has_property"}, {"source": "Li2S", "target": "process_31", "relation": "used_in"}, {"source": "SiS2", "target": "process_31", "relation": "used_in"}, {"source": "P2S5", "target": "process_31", "relation": "used_in"}, {"source": "LiCl", "target": "process_31", "relation": "used_in"}, {"source": "process_31", "target": "Li9.54Si1.74P1.44S11.7Cl0.3", "relation": "synthesizes"}, {"source": "Li9.54Si1.74P1.44S11.7Cl0.3", "target": "property_31", "relation": "has_property"}, {"source": "Li2S", "target": "process_32", "relation": "used_in"}, {"source": "P2S5", "target": "process_32", "relation": "used_in"}, {"source": "GeS2", "target": "process_32", "relation": "used_in"}, {"source": "LiI", "target": "process_32", "relation": "used_in"}, {"source": "process_32", "target": "Li6+xP1-xGexS5I", "relation": "synthesizes"}, {"source": "Li6+xP1-xGexS5I", "target": "property_32", "relation": "has_property"}, {"source": "Li2S", "target": "process_33", "relation": "used_in"}, {"source": "P2S5", "target": "process_33", "relation": "used_in"}, {"source": "LiCl", "target": "process_33", "relation": "used_in"}, {"source": "LiBr", "target": "process_33", "relation": "used_in"}, {"source": "process_33", "target": "Li6PS5Cl0.5Br0.5", "relation": "synthesizes"}, {"source": "Li6PS5Cl0.5Br0.5", "target": "property_33", "relation": "has_property"}, {"source": "Li2S", "target": "process_34", "relation": "used_in"}, {"source": "GeS2", "target": "process_34", "relation": "used_in"}, {"source": "P2S5", "target": "process_34", "relation": "used_in"}, {"source": "P2O5", "target": "process_34", "relation": "used_in"}, {"source": "process_34", "target": "Li10GeP2S11.7O0.3", "relation": "synthesizes"}, {"source": "Li10GeP2S11.7O0.3", "target": "property_34", "relation": "has_property"}, {"source": "Li2S", "target": "process_35", "relation": "used_in"}, {"source": "P2S5", "target": "process_35", "relation": "used_in"}, {"source": "LiCl", "target": "process_35", "relation": "used_in"}, {"source": "LiBr", "target": "process_35", "relation": "used_in"}, {"source": "process_35", "target": "Li5.5PS4.5Cl1.25Br0.25", "relation": "synthesizes"}, {"source": "Li5.5PS4.5Cl1.25Br0.25", "target": "property_35", "relation": "has_property"}]};
+
+        const cy = cytoscape({
+            container: document.getElementById('cy'),
+            elements: [
+                ...rawData.nodes.map(n => ({ data: { ...n, name: n.id } })),
+                ...rawData.edges.map(e => ({ data: { source: e.source, target: e.target, label: e.relation } }))
+            ],
+            style: [
+                { selector: 'node', style: {
+                    'label': 'data(name)', 'font-size': '10px', 'color': '#888', 'text-valign': 'bottom', 'text-margin-y': 6,
+                    'background-color': (ele) => {
+                        const c = ele.data('label');
+                        if(c === 'Composition') return '#A5D8FF';
+                        if(c === 'Process') return '#B2F2BB';
+                        if(c === 'Property') return '#FFD1D1';
+                        if(c === 'Precursor') return '#FFE8CC';
+                        return '#444';
+                    },
+                    'width': 22, 'height': 22, 'border-width': 1.5, 'border-color': 'rgba(255,255,255,0.1)'
+                } },
+                { selector: 'edge', style: {
+                    'width': 1.2, 'line-color': 'rgba(255,255,255,0.06)', 'target-arrow-shape': 'triangle', 'target-arrow-color': 'rgba(255,255,255,0.06)',
+                    'curve-style': 'bezier', 'label': 'data(label)', 'font-size': '6px', 'color': '#444', 'text-background-opacity': 1, 'text-background-color': '#020204'
+                } },
+                { selector: '.faded', style: { 'opacity': 0.1, 'filter': 'grayscale(95%)' } },
+                { selector: '.highlighted', style: {
+                    'opacity': 1, 'filter': 'grayscale(0%)', 'border-width': 3, 'border-color': '#fff',
+                    'shadow-blur': 50, 'shadow-color': '#fff', 'shadow-opacity': 1, 'z-index': 9999
+                } },
+                { selector: '.edge-highlighted', style: { 'opacity': 0.8, 'line-color': '#00f2ff', 'width': 2, 'z-index': 9998 } }
+            ],
+            layout: { name: 'cose', padding: 80, animate: true }
+        });
+
+        // 노드 클릭 시 속성 팝업
+        cy.on('tap', 'node', function(evt){
+            const node = evt.target;
+            const props = node.data('properties');
+            document.getElementById('pop-title').innerText = `[${node.data('label')}] ${node.data('id')}`;
+            let html = "";
+            for (let [key, val] of Object.entries(props)) {
+                html += `<div class="mb-2 border-b border-white/5 pb-1"><b class="text-cyan-600 text-[9px] uppercase tracking-tighter">${key}</b><br><span class="text-white">${val}</span></div>`;
+            }
+            document.getElementById('pop-content').innerHTML = html || "상세 데이터가 없습니다.";
+            document.getElementById('details-popup').style.display = 'block';
+        });
+
+        cy.on('tap', function(evt){
+            if( evt.target === cy ) {
+                resetFocus();
+                document.getElementById('details-popup').style.display = 'none';
+                document.querySelectorAll('.bubble').forEach(b => b.classList.remove('chat-active'));
+            }
+        });
+
+        function resetFocus() {
+            cy.elements().removeClass('faded highlighted edge-highlighted');
+        }
+
+        function applyGraphHighlight(answer) {
+            resetFocus();
+            cy.elements().addClass('faded');
+            // 정규식 수정: [[노드이름]] 추출
+            const matches = answer.match(/\[\[(.*?)\]\]/g);
+            if (matches) {
+                matches.forEach(m => {
+                    const name = m.replace('[[', '').replace(']]', '');
+                    const targetNode = cy.nodes(`[name = "${name}"]`);
+                    targetNode.removeClass('faded').addClass('highlighted');
+                    targetNode.connectedEdges().removeClass('faded').addClass('edge-highlighted');
+                });
+            }
+        }
+
+        async function askRAG() {
+            const input = document.getElementById('user-input').value;
+            const apiKey = document.getElementById('api-key').value;
+            if (!input || !apiKey) return alert("API 키와 질문을 입력하세요.");
+
+            const uId = "u-" + Date.now();
+            const aId = "a-" + Date.now();
+            const chatBox = document.getElementById('chat-box');
+
+            chatBox.innerHTML += `<div id="${uId}" class="bubble user"><b>Q:</b> ${input}</div>`;
+            document.getElementById('user-input').value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // GraphRAG Context: 전체 노드와 속성 정보를 텍스트로 변환
+            const context = rawData.nodes.map(n => `[ID: ${n.id}, Category: ${n.label}]: ${JSON.stringify(n.properties)}`).join('\n');
+
+            try {
+                const res = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                    body: JSON.stringify({
+                        model: "gpt-4o",
+                        messages: [
+                            { role: "system", content: "너는 신소재 전문가야. 지식그래프 데이터를 기반으로 답변해줘. 특정 소재, 공정, 물성 노드를 언급할 때는 반드시 [[노드ID]] 형식으로 감싸줘. (예: [[Li6PS5Cl]])" },
+                            { role: "user", content: `지식그래프 데이터:\n${context}\n\n질문: ${input}` }
+                        ]
+                    })
+                });
+                const data = await res.json();
+                const answer = data.choices[0].message.content;
+
+                chatBox.innerHTML += `<div id="${aId}" class="bubble ai"><b>Discovery:</b><br><br>${answer.replace(/\n/g, '<br>').replace(/\[\[(.*?)\]\]/g, '<span class="text-cyan-400 font-bold underline">#$1</span>')}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                applyGraphHighlight(answer);
+                addHistory(input, uId, aId, answer);
+            } catch (e) { 
+                console.error(e);
+                alert("API 호출 중 오류가 발생했습니다."); 
+            }
+        }
+
+        function addHistory(q, uId, aId, answer) {
+            const card = document.createElement('div');
+            card.className = "history-card text-[9px] text-gray-500 truncate";
+            card.innerText = q;
+            card.onclick = () => {
+                document.querySelectorAll('.bubble').forEach(b => b.classList.remove('chat-active'));
+                const uMsg = document.getElementById(uId);
+                const aMsg = document.getElementById(aId);
+                if(uMsg) {
+                    uMsg.classList.add('chat-active');
+                    aMsg.classList.add('chat-active');
+                    uMsg.scrollIntoView({ behavior: 'smooth' });
+                    applyGraphHighlight(answer);
+                }
+            };
+            document.getElementById('history-list').prepend(card);
+        }
+
+        document.getElementById('user-input').addEventListener('keydown', (e) => { if(e.ctrlKey && e.key === 'Enter') askRAG(); });
+    </script>
+</body>
+</html>
